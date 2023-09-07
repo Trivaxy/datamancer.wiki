@@ -69,3 +69,12 @@ Will expand into the NBT data for the entity. If `path` is specified, the NBT da
 *Example:* `{block 0 ~10 0 Items[0].id}`
 
 Will expand into the NBT data for the block entity at the given position. If `path` is specified, the NBT data at that path will be used instead.
+
+## `storage`
+*Arguments:*
+- *resource location*
+- *path* (nbt path, optional)
+
+*Example:* `{storage foo:bar SomeData.Baz}`
+
+Will expand into the NBT data in the specified storage. If `path` is specified, the NBT data at that path will be used instead.
