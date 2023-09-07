@@ -1,1 +1,1 @@
-Welcome to the Datamancer wiki! All the features are present here with guides on how to use them.
+Welcome to the Datamancer wiki! All the features are present here with guides on how to use them. Select a page on the right to navigate.
