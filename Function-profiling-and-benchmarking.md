@@ -1,6 +1,6 @@
 Datamancer comes with a *function profiler* that will gather execution information in the background as your functions run. The profiler is an immensely useful tool for benchmarking your functions and figuring out, on average, how fast they run / how much time they take. It will provide you with insight when it comes to investigating TPS drops, timing how fast your functions run, and comparing the execution speed of different functions.
 
-⚠️ The function profiler can only be used OP players.
+⚠️ The function profiler can only be used by OP players.
 
 Interacting with the profiler is done by the `/fprofile` command. 
 
