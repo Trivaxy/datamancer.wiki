@@ -93,4 +93,4 @@ Will expand into a comma-separated list of names for every entity found.
 
 *Example:* `{state ~ 0 ~}`
 
-Will expand into the block state at the given position. The result is in the form `BlockName[state1=...,state2=...]`.
+Will expand into the block state at the given position. The result is in the form `BlockName[property1=...,property2=...]`.
