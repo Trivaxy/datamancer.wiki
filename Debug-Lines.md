@@ -86,3 +86,11 @@ Will expand into the NBT data in the specified storage. If `path` is specified, 
 *Example:* `{list @a}`
 
 Will expand into a comma-separated list of names for every entity found.
+
+## `state`
+*Arguments:*
+- *block position*
+
+*Example:* `{state ~ 0 ~}`
+
+Will expand into the block state at the given position. The result is in the form `BlockName[state1=...,state2=...]`.
