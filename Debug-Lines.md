@@ -94,3 +94,11 @@ Will expand into a comma-separated list of names for every entity found.
 *Example:* `{state ~ 0 ~}`
 
 Will expand into the block state at the given position. The result is in the form `BlockName[property1=...,property2=...]`.
+
+## `at`
+*Arguments:*
+- *entity selector* (optional)
+
+*Example:* `{at}`
+
+Will expand into the coordinates of the current execution context. If an entity selector is specified, will expand into a comma-separated list of coordinates for every entity found.
