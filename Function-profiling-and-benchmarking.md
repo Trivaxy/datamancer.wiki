@@ -49,3 +49,5 @@ Although the profiler does the heavy lifting for you, it's still important that 
 - Before you start working on a fresh batch of benchmarks, ensure your profiler is in an empty state.
 
 - Keep the environment consistent (assuming it's needed)! Functions that depend on things such as world state, entities, etc typically perform differently based on what's happening in your world.
+
+- Be wary that profiling functions which have a very low execution time can be tricky, as the output may suffer from noise. Repeating your benchmarks until you're confident in your results is important.
