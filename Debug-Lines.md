@@ -7,10 +7,11 @@ Debug lines start with a `#!` (making them compatible with vanilla, as they won'
 
 For example:
 ```mcfunction
-#! This is a debug line that will be printed to chat!
+#! This is a debug line!
 ```
 This will be printed to chat as-is. Cool, but boring:
-![image](https://github.com/Trivaxy/datamancer/assets/13611030/e9106685-8bd3-4963-9cf7-5f960e70e815)
+
+![image](https://github.com/Trivaxy/datamancer/assets/13611030/689915dd-03cc-4370-a133-03068c0ddf8d)
 
 # Placeholders
 Debug lines shine once you start using *placeholders*. A placeholder is a string inside your template which will expand when it is processed into another string containing the data you request.
@@ -22,7 +23,7 @@ scoreboard players set @s coins 80
 ```
 The above debug line has the placeholder `{score @s coins}`. This placeholder will retrieve the score for the specified entity and objective and substitute itself with that score. The result is this:
 
-![image](https://github.com/Trivaxy/datamancer/assets/13611030/fbcadd23-bf4b-45d4-8eeb-6636ef0ee8e7)
+![image](https://github.com/Trivaxy/datamancer/assets/13611030/34259b6b-2a79-4f26-ad0a-40161ff97818)
 
 That's much more interesting.
 
@@ -37,7 +38,7 @@ scoreboard players set Player2 coins 100
 scoreboard players set Player3 coins 200
 #! The coins everyone has are {score @e[type=player] coins}
 ```
-![image](https://github.com/Trivaxy/datamancer/assets/13611030/bf4ac594-9b8c-4bd0-9643-cc4885b08ad8)
+![image](https://github.com/Trivaxy/datamancer/assets/13611030/59869689-6dcb-4ccd-b95c-3c664cfcf5d1)
 
 Some placeholders don't have a problem with it!
 
