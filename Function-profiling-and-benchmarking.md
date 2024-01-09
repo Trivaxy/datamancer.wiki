@@ -22,26 +22,28 @@ Clears the profiler's data and makes it start from scratch.
 
 Generates a table containing the information the profiler gathered. Here is an example output after profiling 3 functions:
 ```
-╔═══════════════════════╤═════════════╤════════════════════╤═════════════╤═════════════╤════════════╗
-║ Function              │ Mean        │ Standard Deviation │ Min         │ Max         │ Iterations ║
-╠═══════════════════════╪═════════════╪════════════════════╪═════════════╪═════════════╪════════════╣
-║       utils:fill_flat │ 2238.94000  │ 168.24939          │ 2193.00000  │ 3343.00000  │ 100        ║
-╟───────────────────────┼─────────────┼────────────────────┼─────────────┼─────────────┼────────────╢
-║   utils:setblock_flat │ 6790.16000  │ 450.25674          │ 6435.00000  │ 9681.00000  │ 100        ║
-╟───────────────────────┼─────────────┼────────────────────┼─────────────┼─────────────┼────────────╢
-║ utils:clone_flat_near │ 58527.78000 │ 1588.83171         │ 55499.00000 │ 65519.00000 │ 100        ║
-╚═══════════════════════╧═════════════╧════════════════════╧═════════════╧═════════════╧════════════╝
+╔═══════════════════════╤═════════════╤═════════════════════════╤═════════════╤═════════════╤════════════╗
+║ Function              │ Mean (μs)   │ Standard Deviation (μs) │ Min (μs)    │ Max (μs)    │ Iterations ║
+╠═══════════════════════╪═════════════╪═════════════════════════╪═════════════╪═════════════╪════════════╣
+║       utils:fill_flat │ 2154.02000  │ 88.43291                │ 2089.00000  │ 2452.00000  │ 100        ║
+╟───────────────────────┼─────────────┼─────────────────────────┼─────────────┼─────────────┼────────────╢
+║   utils:setblock_flat │ 7476.56000  │ 222.36548               │ 7194.00000  │ 8138.00000  │ 100        ║
+╟───────────────────────┼─────────────┼─────────────────────────┼─────────────┼─────────────┼────────────╢
+║ utils:clone_flat_near │ 48943.38000 │ 5164.21646              │ 43876.00000 │ 65675.00000 │ 100        ║
+╚═══════════════════════╧═════════════╧═════════════════════════╧═════════════╧═════════════╧════════════╝
 ```
 
 The table consists of different columns describing various aspects about a function:
 - **Function**: The profiled function's name
 - **Mean**: The average time it takes for the function to run
-- **Standard Deviation**: A statistical value that describes how variable the running time for your function is. A low standard deviation relative to the mean indicates the function will likely have consistent and predictable performance, while a high standard deviation suggests greater variability in execution times.
+- **Standard Deviation**: A statistical value that describes how variable the running time for your function is. A low standard deviation relative to the mean indicates the function will likely have consistent and predictable performance, while a higher standard deviation suggests greater variability in execution times.
 - **Min**: The minimum amount of time it took to run your function on a particular invocation.
 - **Max**: The maximum amount of time it took to run your function on a particular invocation.
 - **Iterations**: The amount of times your function was run while the profiler was enabled. 
 
 If you are in singleplayer, a clickable link to the generated report will be printed in chat. Datamancer will typically save this file in `datamancer/function_report.txt` inside your game instance's directory. In multiplayer you will need to navigate to this file manually.
+
+Sometimes, the report may mention *overflows* occurring. An overflow happens when too many commands execute during function invocation, which causes execution to terminate without the function completing. This limit is controlled by the gamerule `maxCommandChainLength`. If overflows happen while you are profiling functions, try increasing the gamerule substantially to avoid them.
 
 # Benchmarking Tips ⌚
 
@@ -51,7 +53,7 @@ Although the profiler does the heavy lifting for you, it's still important that 
 
 - Run your functions many times! The more you run your function, the more accurate the results. Datamancer's `/repeat` command is very helpful for this. A good minimum is 100 times, but higher is better.
 
-- **Watch out for functions that take a long time**. If the number of commands executed exceeds `maxCommandChainLength`, the game will terminate a function. While this won't mess up your data, it's advisable to increase `maxCommandChainLength` to accommodate for this.
+- **Watch out for functions that take a long time**. If the number of commands executed exceeds `maxCommandChainLength`, the game will terminate the function, which may lead to inconsistent data.
 
 - It's safer to clear the profiler than to assume it doesn't have any data. Before you start working on a fresh batch of benchmarks, ensure your profiler is in an empty state.
 
