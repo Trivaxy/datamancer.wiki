@@ -103,3 +103,17 @@ Will expand into the block state at the given position. The result is in the for
 *Example:* `{at}`
 
 Will expand into the coordinates of the current execution context. If an entity selector is specified, will expand into a comma-separated list of coordinates for every entity found.
+
+## `time`
+*Arguments:*
+- *type* (`day`, `daytime`, `gametime`, `realtime`)
+
+*Example:* `{time gametime}`
+
+Will expand into different time values depending on the **type** specified:
+- `day`: the number of in-game days passed
+- `daytime`: the number of game ticks since dawn
+- `gametime`: the age of the world in game ticks
+- `realtime`: the formatted system date and time
+
+For `day`, `daytime`, and `gametime`, the result is equivalent to the result of running the command `/time query <type>`.
