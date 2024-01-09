@@ -51,7 +51,7 @@ Although the profiler does the heavy lifting for you, it's still important that 
 
 - Run your functions many times! The more you run your function, the more accurate the results. Datamancer's `/repeat` command is very helpful for this. A good minimum is 100 times, but higher is better.
 
-- **Watch out for functions that take a long time**. If the number of commands executed exceeds `maxCommandChainLength`, the game will terminate a function. While this won't mess up your data, it's still advisable to avoid it.
+- **Watch out for functions that take a long time**. If the number of commands executed exceeds `maxCommandChainLength`, the game will terminate a function. While this won't mess up your data, it's advisable to increase `maxCommandChainLength` to accommodate for this.
 
 - It's safer to clear the profiler than to assume it doesn't have any data.
 
