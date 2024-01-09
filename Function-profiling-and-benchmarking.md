@@ -53,9 +53,9 @@ Although the profiler does the heavy lifting for you, it's still important that 
 
 - **Watch out for functions that take a long time**. If the number of commands executed exceeds `maxCommandChainLength`, the game will terminate a function. While this won't mess up your data, it's advisable to increase `maxCommandChainLength` to accommodate for this.
 
-- It's safer to clear the profiler than to assume it doesn't have any data.
+- It's safer to clear the profiler than to assume it doesn't have any data. Before you start working on a fresh batch of benchmarks, ensure your profiler is in an empty state.
 
-- Before you start working on a fresh batch of benchmarks, ensure your profiler is in an empty state.
+- [Debug lines](https://github.com/Trivaxy/datamancer/wiki/Debug-Lines) do have a performance impact, so avoid using them in a function you are profiling.
 
 - Keep the environment consistent (assuming it's needed)! Functions that depend on things such as world state, entities, etc typically perform differently based on what's happening in your world.
 
