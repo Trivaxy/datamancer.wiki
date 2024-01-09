@@ -20,21 +20,28 @@ Clears the profiler's data and makes it start from scratch.
 
 ## `/fprofile dump`
 
-Generates a text file report containing the information the profiler gathered. Typically, the output will look similar to this:
+Generates a table containing the information the profiler gathered. Here is an example output after profiling 3 functions:
 ```
-Function                   iter   time(μs)     
-crawler:check_block        2636   0.000002          
-crawler:try_move           4512   0.000665     
-crawler:pre_crawl          3006   0.001331     
-crawler:crawl              752    0.005319     
-crawler:crawl_all          1002   0.005988          
+╔═══════════════════════╤═════════════╤════════════════════╤═════════════╤═════════════╤════════════╗
+║ Function              │ Mean        │ Standard Deviation │ Min         │ Max         │ Iterations ║
+╠═══════════════════════╪═════════════╪════════════════════╪═════════════╪═════════════╪════════════╣
+║       utils:fill_flat │ 2238.94000  │ 168.24939          │ 2193.00000  │ 3343.00000  │ 100        ║
+╟───────────────────────┼─────────────┼────────────────────┼─────────────┼─────────────┼────────────╢
+║   utils:setblock_flat │ 6790.16000  │ 450.25674          │ 6435.00000  │ 9681.00000  │ 100        ║
+╟───────────────────────┼─────────────┼────────────────────┼─────────────┼─────────────┼────────────╢
+║ utils:clone_flat_near │ 58527.78000 │ 1588.83171         │ 55499.00000 │ 65519.00000 │ 100        ║
+╚═══════════════════════╧═════════════╧════════════════════╧═════════════╧═════════════╧════════════╝
 ```
-Every row will list:
-- The function's name
-- How many times the function was run *while the profiler was active* (iter)
-- The time it takes, on average, for the function to execute *once*. The unit is microseconds (μs).
 
-If you are in singleplayer, a clickable link to the report will be printed in chat. Datamancer will typically save this file in `datamancer/function_report.txt` inside your game instance's directory. In multiplayer you will need to navigate to this file manually.
+The table consists of different columns describing various aspects about a function:
+- **Function**: The profiled function's name
+- **Mean**: The average time it takes for the function to run
+- **Standard Deviation**: A statistical value that describes how variable the running time for your function is. A low standard deviation relative to the mean indicates the function will likely have consistent and predictable performance, while a high standard deviation suggests greater variability in execution times.
+- **Min**: The minimum amount of time it took to run your function on a particular invocation.
+- **Max**: The maximum amount of time it took to run your function on a particular invocation.
+- **Iterations**: The amount of times your function was run while the profiler was enabled. 
+
+If you are in singleplayer, a clickable link to the generated report will be printed in chat. Datamancer will typically save this file in `datamancer/function_report.txt` inside your game instance's directory. In multiplayer you will need to navigate to this file manually.
 
 # Benchmarking Tips ⌚
 
@@ -43,6 +50,8 @@ Although the profiler does the heavy lifting for you, it's still important that 
 - Whenever you change the test input to a function, clear the profiler, otherwise you will get inaccurate results! For example, imagine benchmarking a `sort` function on an array with 50 elements, then trying 100 elements without clearing the profiler first. You'll get inaccurate results since the results will get muddled together. Another recommended solution is splitting the function, e.g `sort_50`, `sort_100`, etc.
 
 - Run your functions many times! The more you run your function, the more accurate the results. Datamancer's `/repeat` command is very helpful for this. A good minimum is 100 times, but higher is better.
+
+- **Watch out for functions that take a long time**. If the number of commands executed exceeds `maxCommandChainLength`, the game will terminate a function. While this won't mess up your data, it's still advisable to avoid it.
 
 - It's safer to clear the profiler than to assume it doesn't have any data.
 
