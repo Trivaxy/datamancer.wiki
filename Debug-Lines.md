@@ -4,8 +4,9 @@ This is typically achievable via `tellraw`, but it is limited and cumbersome to 
 
 Debug lines start with a `#!` (making them compatible with vanilla, as they won't do anything there). The rest of the line is called the debug line's *template*, which will be modified with the data you specify inside *placeholders*. When function execution reaches a debug line, it will be processed and printed to chat.
 
+(Tip: before proceeding, check out the [Templates & Placeholders](https://github.com/Trivaxy/datamancer/wiki/Templates-&-Placeholders) page for a quick guide on them.)
 
-For example:
+Here's a basic debug line:
 ```mcfunction
 #! This is a debug line!
 ```
@@ -27,10 +28,6 @@ The above debug line has the placeholder `{score @s coins}`. This placeholder wi
 
 That's much more interesting.
 
-The syntax for a placeholder is simply `{placeholder}`. If the placeholder takes arguments, such as the one from above, they are separated by whitespace: `{placeholder arg1 arg2 ...}`. Placeholders can have optional arguments as well.
-
-Placeholder arguments are often the exact same ones vanilla uses. For example, you can pass any entity selector as the first argument to `score`, since placeholders often rely on vanilla doing all the parsing for them. In other words, the arguments you typically write out for regular commands are also the ones placeholders work with, so there really isn't anything specifically unique to placeholders. For example, if a placeholder expects a block position, then supply it with a block position the same way you would for normal commands (e.g `{block ~ ~5 ~}`) and it will work exactly as you'd expect.
-
 Let's try passing in more than one entity to the `score` placeholder.
 ```mcfunction
 scoreboard players set Player1 coins 50
@@ -40,4 +37,6 @@ scoreboard players set Player3 coins 200
 ```
 ![image](https://github.com/Trivaxy/datamancer/assets/13611030/59869689-6dcb-4ccd-b95c-3c664cfcf5d1)
 
-Some placeholders don't have a problem with it!
+Some placeholders don't have a problem with it! 
+
+You can experiment with all sorts of different [placeholders](https://github.com/Trivaxy/datamancer/wiki/Templates-&-Placeholders#placeholder-types). Happy debugging!
