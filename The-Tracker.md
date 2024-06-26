@@ -38,7 +38,17 @@ This simply means your template has incorrect syntax somewhere or an error happe
 
 That's basically all there is to the tracker! You simply add and remove templates as needed. You can, of course, get much more sophisticated than this - make sure to read up on all the different [placeholder types](https://github.com/Trivaxy/datamancer/wiki/Templates-&-Placeholders#placeholder-types).
 
-# Tracker Commands
+## `/tracker add <template>`
+
+Adds an entry to the tracker using the specified template.
+
+## `/tracker remove <id>`
+
+Removes an entry from the tracker based on its index.
+
+## `/tracker clear`
+
+Removes all entries from the tracker.
 
 
 
