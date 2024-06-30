@@ -80,6 +80,14 @@ Will expand into the block state at the given position. The result is in the for
 
 Will expand into the coordinates of the current execution context. If an entity selector is specified, will expand into a comma-separated list of coordinates for every entity found.
 
+## `count`
+*Arguments:*
+- *entity selector*
+
+*Example:* `{count @e[type=armadillo]}`
+
+Will expand into the number of entities found by the selector.
+
 ## `time`
 *Arguments:*
 - *type* (`day`, `daytime`, `gametime`, `realtime`)
