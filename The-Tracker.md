@@ -17,6 +17,7 @@ Suppose we want the tracker to track how many entities are currently alive. All 
 The `Alive: {count @e}` is the template we pass as an argument. You can specify whatever string you want here and the placeholders will be expanded by the tracker.
 
 On the left side of your screen, you will see the tracker pop up and do its work:
+
 ![image](https://github.com/Trivaxy/datamancer/assets/13611030/134b6fd1-e009-49c4-87e3-67c3e2902c86)
 
 In just one command, you've successfully made the tracker count how many entities are alive.
