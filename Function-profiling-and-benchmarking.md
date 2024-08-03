@@ -45,6 +45,11 @@ If you are in singleplayer, a clickable link to the generated report will be pri
 
 Sometimes, the report may mention *overflows* occurring. An overflow happens when too many commands execute during function invocation, which causes execution to terminate without the function completing. This limit is controlled by the gamerule `maxCommandChainLength`. If overflows happen while you are profiling functions, try increasing the gamerule substantially to avoid them.
 
+Additionally, you can specify which column to sort the table by and whether to do it in ascending or descending order by using this syntax:
+`/fprofile dump [column] [ascending|descending]`. If nothing is specified, the default is sorting by mean execution time in descending order. Here are a few examples:
+- `/fprofile dump iterations ascending` will sort the table according to iterations in ascending order
+- `/fprofile dump min` will sort the table according to minimum execution time in descending order (if ascending/descending isn't specified, descending is the default)
+
 # Benchmarking Tips ⌚
 
 Although the profiler does the heavy lifting for you, it's still important that you use it properly!
