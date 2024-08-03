@@ -109,5 +109,5 @@ For `day`, `daytime`, and `gametime`, the result is equivalent to the result of 
 
 *Example:* `{looking @e[tag=minigame.gunowner,limit=1] 20}` 
 
-Performs a raycast with the specified entity's eyes as the origin, travelling in the direction the entity is looking. If no entity selector is specified, then the executor is used.
+Performs a raycast with the specified entity's eyes as the origin, travelling in the direction the entity is looking. If no entity selector is specified, then the current context's executor is used.
 This ray will travel up to the specified range in blocks, with the placeholder expanding into the first block or entity hit. If no range is specified, the default is 5 blocks. The maximum allowed range is 100 blocks.
